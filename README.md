@@ -2,6 +2,16 @@
 
 新野兽派与手绘风格的中文个人博客。包含亮暗主题、Markdown 后台、媒体上传、文章搜索、分类、标签、点赞、RSS，以及两个可选的 Codex 技能。部署使用 Docker Compose 和 PostgreSQL。
 
+## 界面预览
+
+**首页**
+
+![博客模板首页，展示手绘标题和个人档案卡](docs/screenshots/homepage.png)
+
+**文章阅读页**
+
+![文章阅读页，展示自动封面、正文排版和右侧目录](docs/screenshots/article.png)
+
 ## 快速开始
 
 拿到模板后，在 GitHub 点击 **Use this template** 创建自己的仓库，克隆到本机。安装 Docker 与 Compose v2，然后在 Linux、macOS 或 Windows 的 WSL 终端中进入项目目录。
