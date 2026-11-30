@@ -1,0 +1,91 @@
+# One-command deploy: bash deploy/install.sh
+# Memory budget for a 4c4g server: caddy 128M + web 1G + db 1G + backup 128M ≈ 2.3G, leaving room for the OS.
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports:
+      - "${BIND_HOST:-127.0.0.1}:${HTTP_PORT:-8080}:80"
+      - "${BIND_HOST:-127.0.0.1}:${HTTPS_PORT:-8443}:443"
+      - "${BIND_HOST:-127.0.0.1}:${HTTPS_PORT:-8443}:443/udp"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./data/media:/srv/media:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    mem_limit: 128m
+
+  web:
+    build:
+      context: .
+      args:
+        NPM_REGISTRY: ${NPM_REGISTRY:-https://registry.npmjs.org}
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      NUXT_DATABASE_URL: postgres://${POSTGRES_USER:-blog}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB:-blog}
+      NUXT_ADMIN_PASSWORD: ${NUXT_ADMIN_PASSWORD:?Run bash deploy/install.sh to generate an admin password}
+      NUXT_SESSION_PASSWORD: ${NUXT_SESSION_PASSWORD:?Run bash deploy/install.sh to generate a session password}
+      NUXT_MEDIA_DIR: /data/media
+      NODE_OPTIONS: --max-old-space-size=640
+    volumes:
+      - ./data/media:/data/media
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 1g
+    cpus: 2
+
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-blog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-blog}
+    command: >
+      postgres
+      -c shared_buffers=256MB
+      -c effective_cache_size=768MB
+      -c work_mem=8MB
+      -c maintenance_work_mem=64MB
+      -c max_connections=40
+    volumes:
+      # A named volume (not a host folder) so Postgres file permissions work on Linux, macOS and Windows alike.
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    mem_limit: 1g
+
+  # Daily pg_dump into ./data/backups, keeping 7 days.
+  backup:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER:-blog}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB:-blog}
+    volumes:
+      - ./data/backups:/backups
+    entrypoint: >
+      sh -c 'sleep 60; while true; do
+      pg_dump -Fc -f /backups/blog-$$(date +%Y%m%d-%H%M).dump && echo "backup ok";
+      find /backups -name "*.dump" -mtime +7 -delete;
+      sleep 86400; done'
+    depends_on:
+      db:
+        condition: service_healthy
+    mem_limit: 128m
+
+volumes:
+  pgdata:
+  caddy_data:
+  caddy_config:

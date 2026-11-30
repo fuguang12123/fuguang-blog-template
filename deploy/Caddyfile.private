@@ -1,0 +1,15 @@
+# Only used with docker-compose.private.yml. The public site still strips the header.
+import /etc/caddy/public.Caddyfile
+
+:9080 {
+	encode zstd gzip
+	header {
+		Cache-Control "private, no-store"
+		X-Robots-Tag "noindex, nofollow"
+		X-Frame-Options DENY
+		Referrer-Policy no-referrer
+	}
+	reverse_proxy web:3000 {
+		header_up X-Stage-Private-Gateway {$NUXT_STAGE_PRIVATE_GATEWAY_TOKEN}
+	}
+}

@@ -1,0 +1,10 @@
+# Opt-in protected listener. Do not publish port 9080 on a public host interface.
+services:
+  caddy:
+    ports:
+      - "127.0.0.1:${STAGE_PRIVATE_PORT:-3093}:9080"
+    environment:
+      NUXT_STAGE_PRIVATE_GATEWAY_TOKEN: ${NUXT_STAGE_PRIVATE_GATEWAY_TOKEN:?configure private gateway token}
+    volumes:
+      - ./deploy/Caddyfile.private:/etc/caddy/Caddyfile:ro
+      - ./deploy/Caddyfile:/etc/caddy/public.Caddyfile:ro

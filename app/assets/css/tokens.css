@@ -1,0 +1,109 @@
+/*
+ * Design tokens for "B · 新野兽派 × 手绘".
+ * Every component reads these variables; switching theme only swaps the values.
+ *   --a*  small accent fills (buttons, tags, chips), text on them = --onA / --onB
+ *   --s*  large surface fills (big cards); in dark mode these are low-saturation tints
+ */
+:root,
+html.light {
+  color-scheme: light;
+  --bg: #FAF6EC;
+  --dot: rgba(18, 18, 18, .075);
+  --ink: #121212;
+  --mute: rgba(18, 18, 18, .66);
+  --line: #121212;
+  --shd: #121212;
+  --card: #FFFFFF;
+  --soft: #F3EEE2;
+  --paper: #FFFFFF;
+  --stripe: #FAF6EC;
+
+  --ay: #FFD23F; --ay2: #FFE27A;
+  --ap: #FF6B9D; --ap2: #FF8FB4;
+  --ab: #3D7BFF;
+  --ag: #3DDC97; --ag2: #2FC787;
+  --onA: #121212;
+  --onB: #FFFFFF;
+
+  --sy: #FFD23F; --sp: #FF6B9D; --sb: #3D7BFF; --sg: #3DDC97;
+  --onS: #121212; --onSb: #FFFFFF;
+
+  --kBg: #121212; --kTx: #FFD23F;
+  --inv: #121212; --invTx: #FFD23F;
+  --band: #FFD23F; --bandTx: #121212;
+  --foot: #121212; --footTx: #FAF6EC; --footAcc: #FFD23F;
+  --code: #FCFAF5; --codeTx: #24292E; --codeShd: #D8CBAF;
+  --codeHead: #F7E8B1; --codeHeadTx: #493D23;
+  --tableHead: #F7E8B1; --tableHeadTx: #493D23;
+  --tableBg: #FFFCF5; --tableStripe: #F5F0E4;
+  --coverTx: #FFFFFF;
+
+  --doodle: #121212; --doodleAcc: #FF6B9D; --doodleB: #3D7BFF;
+  --hl: rgba(255, 210, 63, .8);
+  --tape: rgba(255, 210, 63, .62); --tape2: rgba(61, 123, 255, .32);
+  --rule: rgba(18, 18, 18, .12);
+  --focus: #3D7BFF;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg: #1C1B19;
+  --dot: rgba(230, 223, 209, .05);
+  --ink: #E6DFD1;
+  --mute: rgba(230, 223, 209, .74);
+  --line: #928A7D;
+  --shd: #0A0908;
+  --card: #272522;
+  --soft: #22201D;
+  --paper: #DCD4C4;
+  --stripe: #2B2926;
+
+  --ay: #DDB955; --ay2: #E6C76E;
+  --ap: #DC8A9F; --ap2: #E4A0B2;
+  --ab: #869EE6;
+  --ag: #6FC29C; --ag2: #5DAE89;
+  --onA: #1C1B19;
+  --onB: #1C1B19;
+
+  --sy: #34301F; --sp: #34282D; --sb: #262B3A; --sg: #243129;
+  --onS: #E6DFD1; --onSb: #E6DFD1;
+
+  --kBg: #2A2723; --kTx: #DDB955;
+  --inv: #DDB955; --invTx: #1C1B19;
+  --band: #26241F; --bandTx: #DDB955;
+  --foot: #161513; --footTx: #CFC6B4; --footAcc: #DDB955;
+  --code: #24231F; --codeTx: #E6DFD1; --codeShd: #0A0908;
+  --codeHead: #34301F; --codeHeadTx: #E6DFD1;
+  --tableHead: #34301F; --tableHeadTx: #E6DFD1;
+  --tableBg: #272522; --tableStripe: #2E2B26;
+  --coverTx: #F2ECE0;
+
+  --doodle: #CFC6B4; --doodleAcc: #DC8A9F; --doodleB: #869EE6;
+  --hl: rgba(221, 185, 85, .32);
+  --tape: rgba(221, 185, 85, .26); --tape2: rgba(134, 158, 230, .22);
+  --rule: rgba(230, 223, 209, .08);
+  --focus: #869EE6;
+}
+
+:root {
+  --page-width: 1200px;
+  --f-body: 'Space Grotesk', 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+  --f-disp: 'Archivo Black', 'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-kl: 'ZCOOL KuaiLe', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --f-hand: 'Caveat', 'Long Cang', cursive;
+  --f-mono: 'Space Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --r-card: 22px 14px 26px 12px / 14px 26px 12px 22px;
+  --r-sm: 12px 6px 14px 8px;
+  --ease-pop: cubic-bezier(.3, 1.6, .5, 1);
+  --ease-ui: cubic-bezier(.23, 1, .32, 1);
+  --motion-press: 160ms;
+  --motion-hover: 200ms;
+  --hairline: color-mix(in srgb, var(--line) 32%, var(--card));
+  --quiet: color-mix(in srgb, var(--ink) 6%, var(--card));
+  --code-hover: color-mix(in srgb, var(--codeHeadTx) 8%, transparent);
+  --media-backdrop: #000000;
+}
+
+@media (min-width: 1680px) {
+  :root { --page-width: 1320px; }
+}

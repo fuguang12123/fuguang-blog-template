@@ -1,0 +1,20 @@
+# Use a separate project, e.g. docker compose -p blog-dev -f docker-compose.dev.yml up -d.
+services:
+  db:
+    image: postgres:18-alpine
+    ports:
+      - "127.0.0.1:5432:5432"
+    environment:
+      POSTGRES_USER: blog
+      POSTGRES_PASSWORD: ${DEV_POSTGRES_PASSWORD:-blog}
+      POSTGRES_DB: blog
+    volumes:
+      - dev_pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U blog -d blog"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    mem_limit: 512m
+volumes:
+  dev_pgdata:

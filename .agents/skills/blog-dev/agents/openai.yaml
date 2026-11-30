@@ -1,0 +1,4 @@
+interface:
+  display_name: "博客开发维护"
+  short_description: "定位博客源码、修改现有功能、扩展模块，并完成测试、部署与回退检查"
+  default_prompt: "使用 $blog-dev，根据当前源码修改博客功能，并说明修改入口、验证结果和部署方式。"

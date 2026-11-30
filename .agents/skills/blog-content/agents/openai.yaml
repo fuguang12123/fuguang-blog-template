@@ -1,0 +1,4 @@
+interface:
+  display_name: "博客内容管理"
+  short_description: "读取和编辑博客文章，上传媒体，保存草稿，并按用户要求发布或撤回文章"
+  default_prompt: "使用 $blog-content 整理这篇 Markdown，保存为博客草稿；需要公开发布时按我的明确指令操作。"
